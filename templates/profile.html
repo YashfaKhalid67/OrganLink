@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}My Profile &middot; OrganLink{% endblock %}
+
+{% block content %}
+<h1 class="page-title">My profile</h1>
+<p class="page-subtitle">Keep your personal details up to date so we can reach you quickly.</p>
+
+{% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+
+{% if user %}
+<form method="POST" class="card">
+    <div class="form-grid">
+        <div>
+            <label for="name">Full name</label>
+            <input id="name" name="name" required value="{{ user.Name or '' }}">
+        </div>
+        <div>
+            <label for="dob">Date of birth</label>
+            <input id="dob" name="dob" type="date" required value="{{ user.Date_of_Birth }}">
+        </div>
+        <div>
+            <label for="medical_insurance">Medical insurance number</label>
+            <input id="medical_insurance" name="medical_insurance" type="number" value="{{ user.Medical_insurance or '' }}">
+        </div>
+        <div>
+            <label for="medical_history">Medical history</label>
+            <input id="medical_history" name="medical_history" value="{{ user.Medical_history or '' }}">
+        </div>
+        <div>
+            <label for="street">Street</label>
+            <input id="street" name="street" value="{{ user.Street or '' }}">
+        </div>
+        <div>
+            <label for="city">City</label>
+            <input id="city" name="city" value="{{ user.City or '' }}">
+        </div>
+        <div>
+            <label for="state">State</label>
+            <input id="state" name="state" value="{{ user.State or '' }}">
+        </div>
+    </div>
+
+    <h2 class="section-title">Phone numbers on file</h2>
+    {% if phones %}
+        <ul>
+            {% for p in phones %}<li>{{ p }}</li>{% endfor %}
+        </ul>
+    {% else %}
+        <p class="muted">No phone numbers on file.</p>
+    {% endif %}
+
+    <div class="form-actions">
+        <button class="btn" type="submit">Save changes</button>
+        <a class="btn btn-ghost" href="{{ url_for('public.home') }}">Back to dashboard</a>
+    </div>
+</form>
+{% else %}
+    <div class="empty">We couldn't load your profile.</div>
+{% endif %}
+{% endblock %}

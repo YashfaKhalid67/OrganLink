@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Remove User &middot; OrganLink{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Remove User</h1>
+<p class="page-subtitle">Specify the record to delete. This cannot be undone.</p>
+
+<form action="/del_user" method="POST" class="card" onsubmit="return confirm('Permanently delete this record?');">
+    <div class="form-grid">
+        <div>
+            <label for="User_ID">User ID</label>
+            <input id="User_ID" name="User_ID" type="number" required>
+        </div>
+    </div>
+    <div class="form-actions">
+        <button class="btn btn-danger" type="submit">Delete</button>
+        <a class="btn btn-ghost" href="{{ url_for('public.home') }}">Cancel</a>
+    </div>
+</form>
+{% endblock %}

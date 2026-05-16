@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Create Account &middot; OrganLink{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Create your account</h1>
+<p class="page-subtitle">Choose what brings you to OrganLink so we can set up the right experience for you.</p>
+
+<div class="choice-grid">
+    <a class="choice-card donor" href="{{ url_for('auth.register_donor') }}">
+        <div class="icon">+</div>
+        <h2>I'm a Donor</h2>
+        <p>Pledge an organ and link with a verified organization.</p>
+    </a>
+    <a class="choice-card receiver" href="{{ url_for('auth.register_receiver') }}">
+        <div class="icon">&hearts;</div>
+        <h2>I'm a Receiver</h2>
+        <p>Submit a procurement request and track its status.</p>
+    </a>
+</div>
+
+<div class="auth-footer">
+    Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a>.
+</div>
+{% endblock %}

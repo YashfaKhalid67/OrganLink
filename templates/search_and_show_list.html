@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{{ table or 'Records' }} &middot; OrganLink{% endblock %}
+
+{% block head_extra %}
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const search = document.getElementById("search");
+    const rows = document.querySelectorAll("#Table tr");
+    if (!search) return;
+    search.addEventListener("input", () => {
+        const value = search.value.toLowerCase();
+        rows.forEach(row => {
+            row.style.display = row.textContent.toLowerCase().includes(value) ? "" : "none";
+        });
+    });
+});
+</script>
+{% endblock %}
+
+{% block content %}
+<h1 class="page-title">{{ table or 'Records' }}</h1>
+<p class="page-subtitle">Showing {{ res|length }} row{{ '' if res|length == 1 else 's' }}.</p>
+
+<div class="card">
+    <div class="form-row">
+        <label for="search">Search</label>
+        <input id="search" type="text" placeholder="Type to filter rows...">
+    </div>
+
+    {% if res %}
+    <div class="table-wrapper">
+        <table class="data">
+            <thead>
+                <tr>{% for f in fields %}<th>{{ f }}</th>{% endfor %}</tr>
+            </thead>
+            <tbody id="Table">
+                {% for row in res %}
+                    <tr>
+                        {% for cell in row %}
+                            <td>{{ cell if cell is not none else '—' }}</td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <div class="empty">No records found.</div>
+    {% endif %}
+
+    <div class="form-actions">
+        <a class="btn btn-ghost" href="{{ url_for('public.home') }}">Back to dashboard</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}OrganLink &middot; Save a life today{% endblock %}
+
+{% block hero %}
+<section class="hero">
+    <h1>Give the gift of life. Or receive one.</h1>
+    <div class="cta">
+        <a class="btn btn-donor" href="{{ url_for('auth.register_donor') }}">I want to donate</a>
+        <a class="btn btn-receiver" href="{{ url_for('auth.register_receiver') }}">I need an organ</a>
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<h2 class="section-title">How would you like to continue?</h2>
+<div class="choice-grid">
+    <a class="choice-card donor" href="{{ url_for('auth.register_donor') }}">
+        <div class="icon">+</div>
+        <h2>Register as a Donor</h2>
+        <p>Pledge an organ, choose an organization and help save a life.</p>
+    </a>
+    <a class="choice-card receiver" href="{{ url_for('auth.register_receiver') }}">
+        <div class="icon">&hearts;</div>
+        <h2>Register as a Receiver</h2>
+        <p>Submit an organ request and stay connected with your doctor.</p>
+    </a>
+    <a class="choice-card admin" href="{{ url_for('auth.login') }}">
+        <div class="icon">&rarr;</div>
+        <h2>Already a member?</h2>
+        <p>Log in to view donations, requests and transplant updates.</p>
+    </a>
+</div>
+{% endblock %}

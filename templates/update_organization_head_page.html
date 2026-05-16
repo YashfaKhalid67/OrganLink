@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Update Organization Head &middot; OrganLink{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Update Organization Head</h1>
+<p class="page-subtitle">This table is best edited via the search lookup or add form.</p>
+
+<div class="alert alert-info">Direct update isn't wired for this table yet. Use the admin lookup or the add page instead.</div>
+<a class="btn btn-ghost" href="{{{{ url_for('public.home') }}}}">Back to dashboard</a>
+{% endblock %}

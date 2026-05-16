@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Contact admin &middot; OrganLink{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Send a message to the admin</h1>
+<p class="page-subtitle">Use this form for feedback, questions or anything you'd like us to know.</p>
+
+{% if error %}<div class="alert alert-error">Something went wrong sending your message.</div>{% endif %}
+{% if success %}<div class="alert alert-success">Message sent. Thank you!</div>{% endif %}
+
+<form action="{{ url_for('messages.contact_admin') }}" method="POST" class="card">
+    <div class="form-row">
+        <label for="message">Your message</label>
+        <textarea id="message" name="message" required></textarea>
+    </div>
+    <div class="form-actions">
+        <button class="btn" type="submit">Send</button>
+        <a class="btn btn-ghost" href="{{ url_for('public.home') }}">Back</a>
+    </div>
+</form>
+{% endblock %}

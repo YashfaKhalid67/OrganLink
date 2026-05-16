@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}My Requests &middot; OrganLink{% endblock %}
+
+{% block content %}
+<h1 class="page-title">My requests</h1>
+<p class="page-subtitle">Every procurement request and any transplants scheduled for you.</p>
+
+<div class="card">
+    <h2>Procurement requests</h2>
+    {% if requests %}
+        <div class="table-wrapper">
+            <table class="data">
+                <thead>
+                    <tr><th>Patient ID</th><th>Organ</th><th>Reason</th><th>Doctor</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    {% for r in requests %}
+                        <tr>
+                            <td>{{ r[0] }}</td><td>{{ r[1] }}</td>
+                            <td>{{ r[2] or '—' }}</td><td>{{ r[3] or '—' }}</td>
+                            <td>
+                                {% if r[4] == 'approved' %}
+                                    <span class="badge badge-success">Approved</span>
+                                {% elif r[4] == 'rejected' %}
+                                    <span class="badge badge-failed">Rejected</span>
+                                {% else %}
+                                    <span class="badge badge-pending">Pending</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty">No requests yet.</div>
+    {% endif %}</div>
+
+<div class="card">
+    <h2>Transplant transactions</h2>
+    {% if transactions %}
+        <div class="table-wrapper">
+            <table class="data">
+                <thead>
+                    <tr><th>Patient ID</th><th>Donor ID</th><th>Organ ID</th><th>Date</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    {% for t in transactions %}
+                        <tr>
+                            <td>{{ t[0] }}</td><td>{{ t[1] }}</td><td>{{ t[2] }}</td><td>{{ t[3] }}</td>
+                            <td>
+                                {% if t[4] == 1 %}
+                                    <span class="badge badge-success">Success</span>
+                                {% else %}
+                                    <span class="badge badge-failed">Pending / Failed</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty">No transplants scheduled yet.</div>
+    {% endif %}
+</div>
+{% endblock %}

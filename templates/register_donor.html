@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Register as Donor &middot; OrganLink{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Register as a Donor</h1>
+<p class="page-subtitle">Tell us about yourself and the organ you'd like to pledge.</p>
+
+{% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+
+<form method="POST" class="card">
+    <h2>Account</h2>
+    <div class="form-grid">
+        <div>
+            <label for="username">Username</label>
+            <input id="username" name="username" required value="{{ form.username or '' }}">
+        </div>
+        <div>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" required>
+        </div>
+    </div>
+
+    <h2 class="section-title">Personal details</h2>
+    <div class="form-grid">
+        <div>
+            <label for="name">Full name</label>
+            <input id="name" name="name" required value="{{ form.name or '' }}">
+        </div>
+        <div>
+            <label for="dob">Date of birth</label>
+            <input id="dob" name="dob" type="date" required value="{{ form.dob or '' }}">
+        </div>
+        <div>
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" value="{{ form.phone or '' }}">
+        </div>
+        <div>
+            <label for="medical_insurance">Medical insurance number</label>
+            <input id="medical_insurance" name="medical_insurance" type="number" value="{{ form.medical_insurance or '' }}">
+        </div>
+        <div style="grid-column: 1 / -1;">
+            <label for="medical_history">Medical history (optional)</label>
+            <input id="medical_history" name="medical_history" value="{{ form.medical_history or '' }}">
+        </div>
+        <div>
+            <label for="street">Street</label>
+            <input id="street" name="street" value="{{ form.street or '' }}">
+        </div>
+        <div>
+            <label for="city">City</label>
+            <input id="city" name="city" value="{{ form.city or '' }}">
+        </div>
+        <div>
+            <label for="state">State</label>
+            <input id="state" name="state" value="{{ form.state or '' }}">
+        </div>
+    </div>
+
+    <h2 class="section-title">Donation details</h2>
+    <div class="form-grid">
+        <div>
+            <label for="organ">Organ to donate</label>
+            <input id="organ" name="organ" required placeholder="e.g. Kidney" value="{{ form.organ or '' }}">
+        </div>
+        <div>
+            <label for="organization_id">Partner organization</label>
+            <select id="organization_id" name="organization_id" required>
+                {% for org in organizations %}
+                    <option value="{{ org[0] }}">{{ org[1] }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div style="grid-column: 1 / -1;">
+            <label for="reason">Reason for donation (optional)</label>
+            <textarea id="reason" name="reason">{{ form.reason or '' }}</textarea>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <button class="btn btn-donor" type="submit">Create donor account</button>
+        <a class="btn btn-ghost" href="{{ url_for('auth.register_choice') }}">Back</a>
+    </div>
+</form>
+{% endblock %}

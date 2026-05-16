@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Approvals &middot; OrganLink Admin{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Approvals</h1>
+<p class="page-subtitle">Review and approve pending donor pledges and patient requests.</p>
+
+<div class="stat-grid">
+    <div class="stat-tile donor">
+        <div class="label">Pending donors</div>
+        <div class="value">{{ pending_donors|length }}</div>
+    </div>
+    <div class="stat-tile receiver">
+        <div class="label">Pending patients</div>
+        <div class="value">{{ pending_patients|length }}</div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Pending donor pledges</h2>
+    {% if pending_donors %}
+        <div class="table-wrapper">
+            <table class="data">
+                <thead>
+                    <tr>
+                        <th>Donor ID</th>
+                        <th>Donor</th>
+                        <th>Organ</th>
+                        <th>Reason</th>
+                        <th>Organization</th>
+                        <th style="width: 220px;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for d in pending_donors %}
+                        <tr>
+                            <td>{{ d[0] }}</td>
+                            <td>{{ d[1] or '—' }}</td>
+                            <td>{{ d[2] }}</td>
+                            <td>{{ d[3] or '—' }}</td>
+                            <td>{{ d[4] or '—' }}</td>
+                            <td>
+                                <form action="{{ url_for('admin.donor_decision') }}" method="POST" style="display: flex; gap: 6px; margin: 0;">
+                                    <input type="hidden" name="Donor_ID" value="{{ d[0] }}">
+                                    <button class="btn btn-donor btn-sm" type="submit" name="approve">Approve</button>
+                                    <button class="btn btn-danger btn-sm" type="submit" name="reject">Reject</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty">No pending donor pledges right now.</div>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2>Pending patient requests</h2>
+    {% if pending_patients %}
+        <div class="table-wrapper">
+            <table class="data">
+                <thead>
+                    <tr>
+                        <th>Patient ID</th>
+                        <th>Patient</th>
+                        <th>Organ needed</th>
+                        <th>Reason</th>
+                        <th>Doctor</th>
+                        <th style="width: 220px;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in pending_patients %}
+                        <tr>
+                            <td>{{ p[0] }}</td>
+                            <td>{{ p[1] or '—' }}</td>
+                            <td>{{ p[2] }}</td>
+                            <td>{{ p[3] or '—' }}</td>
+                            <td>{{ p[4] or '—' }}</td>
+                            <td>
+                                <form action="{{ url_for('admin.patient_decision') }}" method="POST" style="display: flex; gap: 6px; margin: 0;">
+                                    <input type="hidden" name="Patient_ID" value="{{ p[0] }}">
+                                    <button class="btn btn-donor btn-sm" type="submit" name="approve">Approve</button>
+                                    <button class="btn btn-danger btn-sm" type="submit" name="reject">Reject</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty">No pending patient requests right now.</div>
+    {% endif %}
+</div>
+{% endblock %}

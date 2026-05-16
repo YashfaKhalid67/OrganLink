@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}User Details &middot; OrganLink{% endblock %}
+
+{% block content %}
+<h1 class="page-title">User details</h1>
+
+{% if not_found %}
+    <div class="alert alert-error">No user with that ID was found.</div>
+    <a class="btn btn-ghost" href="{{ url_for('admin.search_detail') }}">Back</a>
+{% else %}
+    <div class="card">
+        <h2>User</h2>
+        <div class="table-wrapper">
+            <table class="data">
+                <tbody>
+                    {% for i in range(0, fields|length) %}
+                        <tr><th>{{ fields[i] }}</th><td>{{ res[i] if res[i] is not none else '—' }}</td></tr>
+                    {% endfor %}
+                    <tr>
+                        <th>Phone numbers</th>
+                        <td>{% for phone in phone_no %}{{ phone[1] }}{% if not loop.last %}; {% endif %}{% else %}<span class="muted">None on file</span>{% endfor %}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Patient records</h2>
+        {% if res_pat %}
+            <div class="table-wrapper">
+                <table class="data">
+                    <thead><tr>{% for f in fields_pat %}<th>{{ f }}</th>{% endfor %}</tr></thead>
+                    <tbody>
+                        {% for row in res_pat %}
+                            <tr>{% for cell in row %}<td>{{ cell if cell is not none else '—' }}</td>{% endfor %}</tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty">No patient records for this user.</div>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>Donor records</h2>
+        {% if res_dnr %}
+            <div class="table-wrapper">
+                <table class="data">
+                    <thead><tr>{% for f in fields_dnr %}<th>{{ f }}</th>{% endfor %}</tr></thead>
+                    <tbody>
+                        {% for row in res_dnr %}
+                            <tr>{% for cell in row %}<td>{{ cell if cell is not none else '—' }}</td>{% endfor %}</tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty">No donor records for this user.</div>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>Transactions</h2>
+        {% if res_trans %}
+            <div class="table-wrapper">
+                <table class="data">
+                    <thead><tr>{% for f in fields_trans %}<th>{{ f }}</th>{% endfor %}</tr></thead>
+                    <tbody>
+                        {% for row in res_trans %}
+                            <tr>{% for cell in row %}<td>{{ cell if cell is not none else '—' }}</td>{% endfor %}</tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty">No transactions for this user.</div>
+        {% endif %}
+    </div>
+
+    <a class="btn btn-ghost" href="{{ url_for('admin.search_detail') }}">Back to lookup</a>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}New Request &middot; OrganLink{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Submit a new procurement request</h1>
+<p class="page-subtitle">Choose the organ you need and the doctor handling your case.</p>
+
+{% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+
+<form method="POST" class="card">
+    <div class="form-grid">
+        <div>
+            <label for="organ">Organ required</label>
+            <input id="organ" name="organ" required placeholder="e.g. Kidney">
+        </div>
+        <div>
+            <label for="doctor_id">Assigned doctor</label>
+            <select id="doctor_id" name="doctor_id" required>
+                {% for doc in doctors %}
+                    <option value="{{ doc[0] }}">Dr. {{ doc[1] }}{% if doc[2] %} &mdash; {{ doc[2] }}{% endif %}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div style="grid-column: 1 / -1;">
+            <label for="reason">Reason for procurement (optional)</label>
+            <textarea id="reason" name="reason"></textarea>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <button class="btn btn-receiver" type="submit">Submit request</button>
+        <a class="btn btn-ghost" href="{{ url_for('public.home') }}">Cancel</a>
+    </div>
+</form>
+{% endblock %}

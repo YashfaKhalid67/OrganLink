@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Statistics &middot; OrganLink{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Statistics</h1>
+<p class="page-subtitle">Live charts generated from the current database.</p>
+
+<div class="chart-grid">
+    <div class="card chart-card">
+        <h2>Donations by organ</h2>
+        {% if has_donor_chart %}
+            <img src="{{ url_for('static', filename='donor_stat.png') }}" alt="Donations by organ">
+        {% else %}
+            <div class="empty">No donor data yet.</div>
+        {% endif %}
+    </div>
+
+    <div class="card chart-card">
+        <h2>Requests by organ</h2>
+        {% if has_patient_chart %}
+            <img src="{{ url_for('static', filename='patient_stat.png') }}" alt="Requests by organ">
+        {% else %}
+            <div class="empty">No patient data yet.</div>
+        {% endif %}
+    </div>
+
+    <div class="card chart-card">
+        <h2>Success vs failure</h2>
+        {% if has_success_chart %}
+            <img src="{{ url_for('static', filename='success.png') }}" alt="Success vs failure in transplantation">
+        {% else %}
+            <div class="empty">No transactions recorded yet.</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

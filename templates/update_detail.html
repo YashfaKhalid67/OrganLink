@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Update User &middot; OrganLink{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Update user details</h1>
+
+{% if not_found %}
+    <div class="alert alert-error">No user with that ID was found.</div>
+    <a class="btn btn-ghost" href="{{ url_for('admin.search_detail') }}">Back</a>
+{% else %}
+<form action="{{ url_for('admin.update_user_details') }}" method="POST" class="card">
+    <div class="form-grid">
+        {% for i in range(0, fields|length) %}
+            <div>
+                <label for="f_{{ i }}">{{ fields[i] }}</label>
+                <input id="f_{{ i }}" class="form-control" name="{{ fields[i] }}"
+                       value="{{ res[i] if res[i] is not none else '' }}"
+                       {% if i == 0 %}readonly{% endif %}>
+            </div>
+        {% endfor %}
+    </div>
+    <div class="form-actions">
+        <button class="btn" type="submit">Save changes</button>
+        <a class="btn btn-ghost" href="{{ url_for('admin.search_detail') }}">Cancel</a>
+    </div>
+</form>
+{% endif %}
+{% endblock %}

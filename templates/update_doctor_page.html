@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Update Doctor &middot; OrganLink{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Update Doctor</h1>
+<p class="page-subtitle">Edit any field. Leave blank to set to NULL.</p>
+
+<form action="{{ url_for('admin.update_doctor_details') }}" method="POST" class="card">
+    <div class="form-grid">
+        {% for i in range(0, fields|length) %}
+            <div>
+                <label for="f_{{ i }}">{{ fields[i] }}</label>
+                <input id="f_{{ i }}" class="form-control" value="{{ res[i] if res[i] is not none else '' }}" name="{{ fields[i] }}">
+            </div>
+        {% endfor %}
+    </div>
+    <div class="form-actions">
+        <button class="btn" type="submit">Update</button>
+        <a class="btn btn-ghost" href="{{ url_for('public.home') }}">Cancel</a>
+    </div>
+</form>
+{% endblock %}

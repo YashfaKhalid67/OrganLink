@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Add {{ id|capitalize }} &middot; OrganLink{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Add {{ id|replace('_', ' ')|title }}</h1>
+<p class="page-subtitle">Fill the fields below. Leave optional fields blank.</p>
+
+{% if error == 'True' or error == True %}
+    <div class="alert alert-error">Could not insert the record. Check field values and try again.</div>
+{% endif %}
+{% if success == 'True' or success == True %}
+    <div class="alert alert-success">Successfully added {{ id|replace('_', ' ') }}.</div>
+{% endif %}
+
+<form action="{{ url_for('admin.add_record', table=id) }}" method="POST" class="card">
+    <div class="form-grid">
+        {% for f in fields %}
+            <div {% if loop.last and fields|length is odd %}style="grid-column: 1 / -1;"{% endif %}>
+                <label for="f_{{ loop.index }}">{{ f }}</label>
+                <input id="f_{{ loop.index }}" class="form-control" name="{{ f }}">
+            </div>
+        {% endfor %}
+    </div>
+    <div class="form-actions">
+        <button class="btn" type="submit">Add {{ id|replace('_', ' ') }}</button>
+        <a class="btn btn-ghost" href="{{ url_for('public.home') }}">Back to dashboard</a>
+    </div>
+</form>
+{% endblock %}

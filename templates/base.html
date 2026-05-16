@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}OrganLink{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block head_extra %}{% endblock %}
+</head>
+<body>
+    {% block navbar %}
+    <nav class="navbar">
+        <a class="brand" href="{{ url_for('public.landing') }}">
+            <span class="brand-mark">+</span> OrganLink
+        </a>
+        <div class="nav-links">
+            {% if session.get('login') %}
+                {% if session.get('role') == 'admin' %}
+                    <a href="{{ url_for('public.home') }}">Dashboard</a>
+                    <a href="{{ url_for('admin.approvals') }}">Approvals</a>
+                    <a href="{{ url_for('messages.see_messages') }}">Messages</a>
+                    <a href="{{ url_for('stats.statistics') }}">Statistics</a>
+                {% elif session.get('role') == 'donor' %}
+                    <a href="{{ url_for('public.home') }}">My Donations</a>
+                    <a href="{{ url_for('donor.donate') }}">New Donation</a>
+                    <a href="{{ url_for('profile.profile') }}">Profile</a>
+                    <a href="{{ url_for('messages.contact_admin_page') }}">Contact Admin</a>
+                {% elif session.get('role') == 'receiver' %}
+                    <a href="{{ url_for('public.home') }}">My Requests</a>
+                    <a href="{{ url_for('receiver.make_request') }}">New Request</a>
+                    <a href="{{ url_for('receiver.available_organs') }}">Available Organs</a>
+                    <a href="{{ url_for('profile.profile') }}">Profile</a>
+                    <a href="{{ url_for('messages.contact_admin_page') }}">Contact Admin</a>
+                {% endif %}
+                <a class="nav-user" href="{{ url_for('auth.logout') }}">
+                    <span>{{ session.get('username') }}</span>
+                    <small>Logout</small>
+                </a>
+            {% else %}
+                <a href="{{ url_for('auth.login') }}">Login</a>
+                <a href="{{ url_for('auth.register_choice') }}">Sign Up</a>
+            {% endif %}
+        </div>
+    </nav>
+    {% endblock %}
+
+    {% block hero %}{% endblock %}
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <span>&copy; OrganLink &middot; Connecting donors and patients</span>
+    </footer>
+</body>
+</html>

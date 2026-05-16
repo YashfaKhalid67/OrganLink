@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Available Organs &middot; OrganLink{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Available organs</h1>
+<p class="page-subtitle">Organs currently in the donor pool. Your doctor will coordinate the match.</p>
+
+<div class="card">
+    {% if organs %}
+        <div class="table-wrapper">
+            <table class="data">
+                <thead>
+                    <tr><th>Organ ID</th><th>Organ</th><th>Donor ID</th><th>Organization</th></tr>
+                </thead>
+                <tbody>
+                    {% for o in organs %}
+                        <tr>
+                            <td>{{ o[0] }}</td><td>{{ o[1] }}</td>
+                            <td>{{ o[2] }}</td><td>{{ o[3] or '—' }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty">No organs available at the moment. Please check back later.</div>
+    {% endif %}
+</div>
+{% endblock %}

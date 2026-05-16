@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Receiver Dashboard &middot; OrganLink{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Hi {{ username }}, here's where you stand.</h1>
+<p class="page-subtitle">View your procurement requests and check for matching donations.</p>
+
+{% set approved = requests|selectattr('4', 'equalto', 'approved')|list %}
+{% set pending = requests|selectattr('4', 'equalto', 'pending')|list %}
+<div class="stat-grid">
+    <div class="stat-tile receiver">
+        <div class="label">Approved requests</div>
+        <div class="value">{{ approved|length }}</div>
+    </div>
+    <div class="stat-tile primary">
+        <div class="label">Pending review</div>
+        <div class="value">{{ pending|length }}</div>
+    </div>
+</div>
+
+{% if pending %}
+    <div class="alert alert-info">{{ pending|length }} request{{ '' if pending|length == 1 else 's' }} awaiting admin approval.</div>
+{% endif %}
+
+<div class="card">
+    <h2>Your procurement requests</h2>
+    {% if requests %}
+        <div class="table-wrapper">
+            <table class="data">
+                <thead>
+                    <tr>
+                        <th>Patient ID</th>
+                        <th>Organ needed</th>
+                        <th>Reason</th>
+                        <th>Doctor</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in requests %}
+                        <tr>
+                            <td>{{ r[0] }}</td>
+                            <td>{{ r[1] }}</td>
+                            <td>{{ r[2] or '—' }}</td>
+                            <td>{{ r[3] or '—' }}</td>
+                            <td>
+                                {% if r[4] == 'approved' %}
+                                    <span class="badge badge-success">Approved</span>
+                                {% elif r[4] == 'rejected' %}
+                                    <span class="badge badge-failed">Rejected</span>
+                                {% else %}
+                                    <span class="badge badge-pending">Pending</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty">
+            <div class="empty-icon">&hearts;</div>
+            You haven't submitted any requests yet.
+        </div>
+    {% endif %}
+
+    <div class="form-actions">
+        <a class="btn btn-receiver" href="{{ url_for('receiver.make_request') }}">Submit a new request</a>
+        <a class="btn btn-secondary" href="{{ url_for('receiver.available_organs') }}">See available organs</a>
+    </div>
+</div>
+{% endblock %}

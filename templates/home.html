@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard &middot; OrganLink{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Admin dashboard</h1>
+<p class="page-subtitle">Manage users, donors, receivers, doctors, organizations and transactions.</p>
+
+<div class="stat-grid">
+    <div class="stat-tile donor">
+        <div class="label">Pending donors</div>
+        <div class="value">{{ pending.donors }}</div>
+    </div>
+    <div class="stat-tile receiver">
+        <div class="label">Pending patients</div>
+        <div class="value">{{ pending.patients }}</div>
+    </div>
+    <div class="stat-tile primary">
+        <div class="label">Total pending</div>
+        <div class="value">{{ pending.donors + pending.patients }}</div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Approvals</h2>
+    <p class="card-subtitle">Approve or reject donor pledges and patient requests.</p>
+    <a class="btn" href="{{ url_for('admin.approvals') }}">Open approvals queue
+        {% if pending.donors + pending.patients %}
+            <span class="badge" style="background: rgba(255,255,255,0.25); color: white; margin-left: 6px;">{{ pending.donors + pending.patients }}</span>
+        {% endif %}
+    </a>
+</div>
+
+<div class="card">
+    <h2>User lookup</h2>
+    <p class="card-subtitle">Find, update or remove a registered user by ID.</p>
+    <form action="{{ url_for('admin.search_detail') }}" method="POST">
+        <button class="btn btn-secondary" type="submit">View / Update / Delete user</button>
+    </form>
+</div>
+
+<div class="dashboard-grid">
+    <div class="card dashboard-group">
+        <h3>Search records</h3>
+        <div class="action-grid">
+            <form action="{{ url_for('admin.search_user_details') }}" method="POST"><button class="btn btn-secondary">Users</button></form>
+            <form action="{{ url_for('admin.search_patient_details') }}" method="POST"><button class="btn btn-secondary">Patients</button></form>
+            <form action="{{ url_for('admin.search_donor_details') }}" method="POST"><button class="btn btn-secondary">Donors</button></form>
+            <form action="{{ url_for('admin.search_organ_details') }}" method="POST"><button class="btn btn-secondary">Organs</button></form>
+            <form action="{{ url_for('admin.search_organization_details') }}" method="POST"><button class="btn btn-secondary">Organizations</button></form>
+            <form action="{{ url_for('admin.search_organization_head_details') }}" method="POST"><button class="btn btn-secondary">Org heads</button></form>
+            <form action="{{ url_for('admin.search_doctor_details') }}" method="POST"><button class="btn btn-secondary">Doctors</button></form>
+            <form action="{{ url_for('admin.search_transaction') }}" method="POST"><button class="btn btn-secondary">Transactions</button></form>
+            <form action="{{ url_for('admin.search_log') }}" method="POST"><button class="btn btn-secondary">Audit log</button></form>
+        </div>
+    </div>
+
+    <div class="card dashboard-group">
+        <h3>Add records</h3>
+        <div class="action-grid">
+            <form action="{{ url_for('admin.add_page', table='User') }}" method="POST"><button class="btn">User</button></form>
+            <form action="{{ url_for('admin.add_page', table='User_phone_no') }}" method="POST"><button class="btn">User Phone</button></form>
+            <form action="{{ url_for('admin.add_page', table='Patient') }}" method="POST"><button class="btn">Patient</button></form>
+            <form action="{{ url_for('admin.add_page', table='Donor') }}" method="POST"><button class="btn">Donor</button></form>
+            <form action="{{ url_for('admin.add_page', table='Doctor') }}" method="POST"><button class="btn">Doctor</button></form>
+            <form action="{{ url_for('admin.add_page', table='Doctor_phone_no') }}" method="POST"><button class="btn">Doctor Phone</button></form>
+            <form action="{{ url_for('admin.add_page', table='Organization') }}" method="POST"><button class="btn">Organization</button></form>
+            <form action="{{ url_for('admin.add_page', table='Organization_phone_no') }}" method="POST"><button class="btn">Org Phone</button></form>
+            <form action="{{ url_for('admin.add_page', table='Organization_head') }}" method="POST"><button class="btn">Org Head</button></form>
+            <form action="{{ url_for('admin.add_page', table='Transactions') }}" method="POST"><button class="btn">Transaction</button></form>
+        </div>
+    </div>
+
+    <div class="card dashboard-group">
+        <h3>Update records</h3>
+        <div class="action-grid">
+            <form action="{{ url_for('admin.update_user_page') }}" method="POST"><button class="btn btn-secondary">User</button></form>
+            <form action="{{ url_for('admin.update_doctor_page') }}" method="POST"><button class="btn btn-secondary">Doctor</button></form>
+            <form action="{{ url_for('admin.update_organization_page') }}" method="POST"><button class="btn btn-secondary">Organization</button></form>
+        </div>
+    </div>
+
+    <div class="card dashboard-group">
+        <h3>Remove records</h3>
+        <div class="action-grid">
+            <form action="{{ url_for('admin.remove_user_page') }}" method="POST"><button class="btn btn-danger">User</button></form>
+            <form action="{{ url_for('admin.remove_patient_page') }}" method="POST"><button class="btn btn-danger">Patient</button></form>
+            <form action="{{ url_for('admin.remove_donor_page') }}" method="POST"><button class="btn btn-danger">Donor</button></form>
+            <form action="{{ url_for('admin.remove_doctor_page') }}" method="POST"><button class="btn btn-danger">Doctor</button></form>
+            <form action="{{ url_for('admin.remove_organization_page') }}" method="POST"><button class="btn btn-danger">Organization</button></form>
+            <form action="{{ url_for('admin.remove_organization_head_page') }}" method="POST"><button class="btn btn-danger">Org Head</button></form>
+        </div>
+    </div>
+</div>
+{% endblock %}

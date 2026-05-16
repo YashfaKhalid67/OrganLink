@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Remove Organization Head &middot; OrganLink{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Remove Organization Head</h1>
+<p class="page-subtitle">Specify the record to delete. This cannot be undone.</p>
+
+<form action="/del_organization_head" method="POST" class="card" onsubmit="return confirm('Permanently delete this record?');">
+    <div class="form-grid">
+        <div>
+            <label for="Organization_ID">Organization ID</label>
+            <input id="Organization_ID" name="Organization_ID" type="number" required>
+        </div>
+        <div>
+            <label for="Employee_ID">Employee ID</label>
+            <input id="Employee_ID" name="Employee_ID" type="number" required>
+        </div>
+    </div>
+    <div class="form-actions">
+        <button class="btn btn-danger" type="submit">Delete</button>
+        <a class="btn btn-ghost" href="{{ url_for('public.home') }}">Cancel</a>
+    </div>
+</form>
+{% endblock %}

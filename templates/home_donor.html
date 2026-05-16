@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Donor Dashboard &middot; OrganLink{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Hi {{ username }}, thank you for donating.</h1>
+<p class="page-subtitle">Here's a quick look at the organs you've pledged.</p>
+
+{% set approved = donations|selectattr('4', 'equalto', 'approved')|list %}
+{% set pending = donations|selectattr('4', 'equalto', 'pending')|list %}
+<div class="stat-grid">
+    <div class="stat-tile donor">
+        <div class="label">Approved</div>
+        <div class="value">{{ approved|length }}</div>
+    </div>
+    <div class="stat-tile primary">
+        <div class="label">Pending review</div>
+        <div class="value">{{ pending|length }}</div>
+    </div>
+</div>
+
+{% if pending %}
+    <div class="alert alert-info">You have {{ pending|length }} pledge{{ '' if pending|length == 1 else 's' }} awaiting admin approval. They will appear in the donor pool once approved.</div>
+{% endif %}
+
+<div class="card">
+    <h2>Your pledged donations</h2>
+    {% if donations %}
+        <div class="table-wrapper">
+            <table class="data">
+                <thead>
+                    <tr>
+                        <th>Donor ID</th>
+                        <th>Organ</th>
+                        <th>Reason</th>
+                        <th>Organization</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for d in donations %}
+                        <tr>
+                            <td>{{ d[0] }}</td>
+                            <td>{{ d[1] }}</td>
+                            <td>{{ d[2] or '—' }}</td>
+                            <td>{{ d[3] or '—' }}</td>
+                            <td>
+                                {% if d[4] == 'approved' %}
+                                    <span class="badge badge-success">Approved</span>
+                                {% elif d[4] == 'rejected' %}
+                                    <span class="badge badge-failed">Rejected</span>
+                                {% else %}
+                                    <span class="badge badge-pending">Pending</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty">
+            <div class="empty-icon">&hearts;</div>
+            You haven't pledged any organs yet.
+        </div>
+    {% endif %}
+
+    <div class="form-actions">
+        <a class="btn btn-donor" href="{{ url_for('donor.donate') }}">Pledge another organ</a>
+        <a class="btn btn-secondary" href="{{ url_for('donor.my_donations') }}">View all donations &amp; transplants</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Register as Receiver &middot; OrganLink{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Register as a Receiver</h1>
+<p class="page-subtitle">Submit your procurement request and we'll connect you with a doctor.</p>
+
+{% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+
+<form method="POST" class="card">
+    <h2>Account</h2>
+    <div class="form-grid">
+        <div>
+            <label for="username">Username</label>
+            <input id="username" name="username" required value="{{ form.username or '' }}">
+        </div>
+        <div>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" required>
+        </div>
+    </div>
+
+    <h2 class="section-title">Personal details</h2>
+    <div class="form-grid">
+        <div>
+            <label for="name">Full name</label>
+            <input id="name" name="name" required value="{{ form.name or '' }}">
+        </div>
+        <div>
+            <label for="dob">Date of birth</label>
+            <input id="dob" name="dob" type="date" required value="{{ form.dob or '' }}">
+        </div>
+        <div>
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" value="{{ form.phone or '' }}">
+        </div>
+        <div>
+            <label for="medical_insurance">Medical insurance number</label>
+            <input id="medical_insurance" name="medical_insurance" type="number" value="{{ form.medical_insurance or '' }}">
+        </div>
+        <div style="grid-column: 1 / -1;">
+            <label for="medical_history">Medical history (optional)</label>
+            <input id="medical_history" name="medical_history" value="{{ form.medical_history or '' }}">
+        </div>
+        <div>
+            <label for="street">Street</label>
+            <input id="street" name="street" value="{{ form.street or '' }}">
+        </div>
+        <div>
+            <label for="city">City</label>
+            <input id="city" name="city" value="{{ form.city or '' }}">
+        </div>
+        <div>
+            <label for="state">State</label>
+            <input id="state" name="state" value="{{ form.state or '' }}">
+        </div>
+    </div>
+
+    <h2 class="section-title">Procurement details</h2>
+    <div class="form-grid">
+        <div>
+            <label for="organ">Organ required</label>
+            <input id="organ" name="organ" required placeholder="e.g. Kidney" value="{{ form.organ or '' }}">
+        </div>
+        <div>
+            <label for="doctor_id">Assigned doctor</label>
+            <select id="doctor_id" name="doctor_id" required>
+                {% for doc in doctors %}
+                    <option value="{{ doc[0] }}">{{ doc[1] }}{% if doc[2] %} &middot; {{ doc[2] }}{% endif %}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div style="grid-column: 1 / -1;">
+            <label for="reason">Reason for procurement (optional)</label>
+            <textarea id="reason" name="reason">{{ form.reason or '' }}</textarea>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <button class="btn btn-receiver" type="submit">Create receiver account</button>
+        <a class="btn btn-ghost" href="{{ url_for('auth.register_choice') }}">Back</a>
+    </div>
+</form>
+{% endblock %}

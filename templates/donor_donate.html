@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Pledge an Organ &middot; OrganLink{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Pledge another organ</h1>
+<p class="page-subtitle">Each donation is logged and added to the available organ pool.</p>
+
+{% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+
+<form method="POST" class="card">
+    <div class="form-grid">
+        <div>
+            <label for="organ">Organ</label>
+            <input id="organ" name="organ" required placeholder="e.g. Heart">
+        </div>
+        <div>
+            <label for="organization_id">Organization</label>
+            <select id="organization_id" name="organization_id" required>
+                {% for org in organizations %}
+                    <option value="{{ org[0] }}">{{ org[1] }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div style="grid-column: 1 / -1;">
+            <label for="reason">Reason for donation (optional)</label>
+            <textarea id="reason" name="reason"></textarea>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <button class="btn btn-donor" type="submit">Submit donation</button>
+        <a class="btn btn-ghost" href="{{ url_for('public.home') }}">Cancel</a>
+    </div>
+</form>
+{% endblock %}
